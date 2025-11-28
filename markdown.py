@@ -58,6 +58,7 @@ def get_dict(lang='en'):
     colnames_fr = ['Semaine', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
     colnames_ar = ['أسبوع', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت', 'أحد']
     colnames_es = ['Semana', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
+    colnames_de = ['Woche', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
 
     month_names_en = ["January", "February", "March", "April", "May", "June", "July",
                       "August", "September", "October", "November", "December"]
@@ -67,6 +68,8 @@ def get_dict(lang='en'):
                       "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
     month_names_es = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
                       "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+    month_names_de = ["Januar", "Februar", "Marz", "April", "Mai", "Juni", "July",
+                      "August", "September", "Oktober", "November", "Dezember"]
 
     if lang == 'en':
         for col in colnames:
@@ -84,10 +87,16 @@ def get_dict(lang='en'):
         for col, coles in zip(colnames, colnames_es):
             dic[col] = coles
         dic['month_names'] = month_names_es
+    elif lang == 'de':
+        for col, coles in zip(colnames, colnames_de):
+            dic[col] = coles
+        dic['month_names'] = month_names_de
     else:
         for col in colnames:
             dic[col] = col
         dic['month_names'] = month_names_en
+
+    return dic
 
 
 if __name__ == "__main__":
@@ -98,8 +107,8 @@ if __name__ == "__main__":
                         help='Include ISO week numbers.')
     parser.add_argument('--start-from-sun', action='store_true',
                         help='Start week from Sunday instead of Monday.')
-    parser.add_argument('--lang', type=str, default='en', choices=['en', 'fr', 'ar', 'es'],
-                        help='Language for the calendar (en, fr, ar, es).')
+    parser.add_argument('--lang', type=str, default='en', choices=['en', 'fr', 'ar', 'es', 'de'],
+                        help='Language for the calendar (en, fr, ar, es, de).')
 
     args = parser.parse_args()
 

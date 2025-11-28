@@ -54,47 +54,28 @@ def print_calendar(year, month, with_isoweek=False, start_from_Sun=False, lang="
 
 def get_dict(lang='en'):
     dic = {}
-    colnames = ['Week', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-    colnames_fr = ['Semaine', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
-    colnames_ar = ['أسبوع', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت', 'أحد']
-    colnames_es = ['Semana', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
-    colnames_de = ['Woche', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+    colnames ={}
+    colnames['en'] = ['Week', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    colnames['fr'] = ['Semaine', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
+    colnames['ar'] = ['أسبوع', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت', 'أحد']
+    colnames['es'] = ['Semana', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
+    colnames['de'] = ['Woche', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
 
-    month_names_en = ["January", "February", "March", "April", "May", "June", "July",
+    month_names = {}
+    month_names['en'] = ["January", "February", "March", "April", "May", "June", "July",
                       "August", "September", "October", "November", "December"]
-    month_names_fr = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet",
+    month_names['fr'] = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet",
                       "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
-    month_names_ar = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+    month_names['ar'] = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
                       "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
-    month_names_es = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
+    month_names['es'] = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
                       "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
-    month_names_de = ["Januar", "Februar", "Marz", "April", "Mai", "Juni", "July",
+    month_names['de'] = ["Januar", "Februar", "Marz", "April", "Mai", "Juni", "July",
                       "August", "September", "Oktober", "November", "Dezember"]
 
-    if lang == 'en':
-        for col in colnames:
-            dic[col] = col
-        dic['month_names'] = month_names_en
-    elif lang == 'fr':
-        for col, colfr in zip(colnames, colnames_fr):
-            dic[col] = colfr
-        dic['month_names'] = month_names_fr
-    elif lang == 'ar':
-        for col, colar in zip(colnames, colnames_ar):
-            dic[col] = colar
-        dic['month_names'] = month_names_ar
-    elif lang == 'es':
-        for col, coles in zip(colnames, colnames_es):
-            dic[col] = coles
-        dic['month_names'] = month_names_es
-    elif lang == 'de':
-        for col, coles in zip(colnames, colnames_de):
-            dic[col] = coles
-        dic['month_names'] = month_names_de
-    else:
-        for col in colnames:
-            dic[col] = col
-        dic['month_names'] = month_names_en
+    for col, col_lang in zip(colnames['en'], colnames[lang]):
+        dic[col] = col_lang
+    dic['month_names'] = month_names[lang]
 
     return dic
 
